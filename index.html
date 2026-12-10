@@ -680,78 +680,28 @@
 
         // 地图省份名称到数据省份名称的映射
         const provinceNameMap = {
-            "北京市": "北京",
-            "天津市": "天津",
-            "河北省": "河北",
-            "山西省": "山西",
-            "内蒙古自治区": "内蒙古",
-            "辽宁省": "辽宁",
-            "吉林省": "吉林",
-            "黑龙江省": "黑龙江",
-            "上海市": "上海",
-            "江苏省": "江苏",
-            "浙江省": "浙江",
-            "安徽省": "安徽",
-            "福建省": "福建",
-            "江西省": "江西",
-            "山东省": "山东",
-            "河南省": "河南",
-            "湖北省": "湖北",
-            "湖南省": "湖南",
-            "广东省": "广东",
-            "广西壮族自治区": "广西",
-            "海南省": "海南",
-            "重庆市": "重庆",
-            "四川省": "四川",
-            "贵州省": "贵州",
-            "云南省": "云南",
-            "西藏自治区": "西藏",
-            "陕西省": "陕西",
-            "甘肃省": "甘肃",
-            "青海省": "青海",
-            "宁夏回族自治区": "宁夏",
-            "新疆维吾尔自治区": "新疆",
-            "台湾省": "台湾",
-            "香港特别行政区": "香港",
-            "澳门特别行政区": "澳门"
+            "北京市": "北京", "天津市": "天津", "河北省": "河北", "山西省": "山西",
+            "内蒙古自治区": "内蒙古", "辽宁省": "辽宁", "吉林省": "吉林", "黑龙江省": "黑龙江",
+            "上海市": "上海", "江苏省": "江苏", "浙江省": "浙江", "安徽省": "安徽",
+            "福建省": "福建", "江西省": "江西", "山东省": "山东", "河南省": "河南",
+            "湖北省": "湖北", "湖南省": "湖南", "广东省": "广东", "广西壮族自治区": "广西",
+            "海南省": "海南", "重庆市": "重庆", "四川省": "四川", "贵州省": "贵州",
+            "云南省": "云南", "西藏自治区": "西藏", "陕西省": "陕西", "甘肃省": "甘肃",
+            "青海省": "青海", "宁夏回族自治区": "宁夏", "新疆维吾尔自治区": "新疆",
+            "台湾省": "台湾", "香港特别行政区": "香港", "澳门特别行政区": "澳门"
         };
 
         // 数据省份名称到地图省份名称的反向映射
         const dataToMapProvinceMap = {
-            "北京": "北京市",
-            "天津": "天津市",
-            "河北": "河北省",
-            "山西": "山西省",
-            "内蒙古": "内蒙古自治区",
-            "辽宁": "辽宁省",
-            "吉林": "吉林省",
-            "黑龙江": "黑龙江省",
-            "上海": "上海市",
-            "江苏": "江苏省",
-            "浙江": "浙江省",
-            "安徽": "安徽省",
-            "福建": "福建省",
-            "江西": "江西省",
-            "山东": "山东省",
-            "河南": "河南省",
-            "湖北": "湖北省",
-            "湖南": "湖南省",
-            "广东": "广东省",
-            "广西": "广西壮族自治区",
-            "海南": "海南省",
-            "重庆": "重庆市",
-            "四川": "四川省",
-            "贵州": "贵州省",
-            "云南": "云南省",
-            "西藏": "西藏自治区",
-            "陕西": "陕西省",
-            "甘肃": "甘肃省",
-            "青海": "青海省",
-            "宁夏": "宁夏回族自治区",
-            "新疆": "新疆维吾尔自治区",
-            "台湾": "台湾省",
-            "香港": "香港特别行政区",
-            "澳门": "澳门特别行政区"
+            "北京": "北京市", "天津": "天津市", "河北": "河北省", "山西": "山西省",
+            "内蒙古": "内蒙古自治区", "辽宁": "辽宁省", "吉林": "吉林省", "黑龙江": "黑龙江省",
+            "上海": "上海市", "江苏": "江苏省", "浙江": "浙江省", "安徽": "安徽省",
+            "福建": "福建省", "江西": "江西省", "山东": "山东省", "河南": "河南省",
+            "湖北": "湖北省", "湖南": "湖南省", "广东": "广东省", "广西": "广西壮族自治区",
+            "海南": "海南省", "重庆": "重庆市", "四川": "四川省", "贵州": "贵州省",
+            "云南": "云南省", "西藏": "西藏自治区", "陕西": "陕西省", "甘肃": "甘肃省",
+            "青海": "青海省", "宁夏": "宁夏回族自治区", "新疆": "新疆维吾尔自治区",
+            "台湾": "台湾省", "香港": "香港特别行政区", "澳门": "澳门特别行政区"
         };
 
         // 状态数据存储
@@ -765,24 +715,18 @@
         function initDefaultData() {
             Object.keys(provinceCityData).forEach(province => {
                 const key = province;
-                // 只有当省没有任何数据时才设置默认值
                 if (!statusData[key]) {
                     statusData[key] = { status: 'available', hasFire: false };
                 }
-                
-                // 城市也默认为可开发（独立于省的状态）
                 const cities = provinceCityData[province] || [];
                 cities.forEach(city => {
                     const cityKey = `${province}-${city}`;
-                    // 只有当城市没有任何数据时才设置默认值
                     if (!statusData[cityKey]) {
                         statusData[cityKey] = { status: 'available', hasFire: false };
                     }
                 });
             });
-            // 保存初始化后的数据
             localStorage.setItem('contractStatusData', JSON.stringify(statusData));
-            console.log('默认数据初始化完成，省和市状态独立');
         }
 
         // 初始化
@@ -798,7 +742,8 @@
         async function loadChinaMap() {
             document.getElementById('loading').classList.remove('hidden');
             try {
-                const response = await fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json');
+                // 【修复点1】改用 jsDelivr 上 echarts 官方中国地图数据
+                const response = await fetch('https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/china.json');
                 const mapData = await response.json();
                 echarts.registerMap('china', mapData);
                 console.log('中国地图加载成功');
@@ -826,8 +771,6 @@
         async function initChart() {
             myChart = echarts.init(document.getElementById('chart'));
             await showProvinces();
-
-            // 响应式调整
             window.addEventListener('resize', () => {
                 myChart.resize();
             });
@@ -841,13 +784,10 @@
             document.getElementById('current-province').textContent = '';
             document.getElementById('citySection').style.display = 'none';
 
-            // 确保地图数据已加载
             if (!echarts.getMap('china')) {
-                console.log('等待地图数据加载...');
                 await loadChinaMap();
             }
 
-            // 准备数据
             const data = [];
             const markPointData = [];
 
@@ -865,32 +805,13 @@
                     name: mapProvinceName,
                     value: value,
                     status: status,
-                    dataProvince: province // 存储数据中的省份名称
+                    dataProvince: province
                 });
 
-                // 火图标
                 if (status === 'negotiating' && hasFire) {
                     markPointData.push({
                         name: mapProvinceName,
-                        coord: [mapProvinceName],
-                        symbol: 'path://M12 2L14 6H10L12 2Z M10 8H14C15 8 15 10 14 12H10C9 10 9 8 10 8Z M9 14H15C16 14 16 18 12 20C8 18 8 14 9 14Z',
-                        symbolSize: 24,
-                        symbolRotate: 0,
-                        itemStyle: {
-                            color: '#f39c12',
-                            shadowColor: 'rgba(243, 156, 18, 0.8)',
-                            shadowBlur: 15
-                        },
-                        label: {
-                            show: false
-                        },
-                        animation: true,
-                        animationDuration: 1500,
-                        animationEasing: 'linear',
-                        animationDelay: 0,
-                        animationDurationUpdate: 1000,
-                        animationEasingUpdate: 'linear',
-                        animationDelayUpdate: 0
+                        coord: [mapProvinceName]
                     });
                 }
             });
@@ -912,494 +833,4 @@
                     pieces: [
                         { value: 1, color: '#e74c3c', label: '已签约' },
                         { value: 2, color: '#27ae60', label: '可开发' },
-                        { value: 3, color: '#f39c12', label: '在谈中' }
-                    ],
-                    outOfRange: {
-                        color: '#34495e'
-                    }
-                },
-                geo: {
-                    map: 'china',
-                    roam: true,
-                    zoom: 1.2,
-                    label: {
-                        show: true,
-                        color: '#fff',
-                        fontSize: 10,
-                        fontWeight: 'bold',
-                        textShadowColor: 'rgba(0,0,0,0.7)',
-                        textShadowBlur: 3
-                    },
-                    itemStyle: {
-                        borderColor: 'rgba(255,255,255,0.5)',
-                        borderWidth: 1,
-                        areaColor: '#34495e'
-                    },
-                    emphasis: {
-                        itemStyle: {
-                            shadowColor: 'rgba(0,0,0,0.5)',
-                            shadowBlur: 10
-                        }
-                    }
-                },
-                series: [
-                    {
-                        name: '中国地图',
-                        type: 'map',
-                        geoIndex: 0,
-                        data: data
-                    }
-                ]
-            };
-
-            myChart.setOption(option, true);
-
-            // 延迟添加火图标，等待地图渲染完成
-            setTimeout(() => {
-                if (markPointData.length > 0) {
-                    const graphicData = markPointData.map(item => {
-                        // 获取版块中心点
-                        const coord = myChart.convertToPixel('geo', { name: item.name });
-                        // 偏移到右上角
-                        const offsetX = 45; // 向右偏移
-                        const offsetY = -35; // 向上偏移
-                        
-                        return {
-                            type: 'text',
-                            left: coord[0] + offsetX,
-                            top: coord[1] + offsetY,
-                            style: {
-                                text: '🔥',
-                                fontSize: 24,
-                                fill: '#f39c12'
-                            },
-                            silent: true,
-                            z: 100
-                        };
-                    });
-                    myChart.setOption({
-                        graphic: graphicData
-                    });
-                }
-            }, 500);
-
-            // 点击事件
-            myChart.off('click');
-            myChart.on('click', function(params) {
-                if (params.name) {
-                    onProvinceClick(params.name);
-                }
-            });
-
-            updateStats();
-        }
-
-        // 显示市级地图
-        async function showCities(province, mapProvinceName = null) {
-            // 使用地图中的省份名称进行地图注册
-            const mapName = mapProvinceName || province;
-            currentView = 'city';
-            currentProvince = province;
-            document.getElementById('breadcrumb-separator').style.display = 'inline';
-            document.getElementById('current-province').textContent = province;
-
-            document.getElementById('loading').classList.remove('hidden');
-
-            const cities = provinceCityData[province] || [];
-            
-            // 尝试加载省份地图
-            const provinceMapUrl = `https://geo.datav.aliyun.com/areas_v3/bound/${getProvinceAdcode(province)}_full.json`;
-            
-            try {
-                const response = await fetch(provinceMapUrl);
-                const mapData = await response.json();
-                echarts.registerMap(mapName, mapData);
-                console.log('省份地图注册成功:', mapName);
-                
-                // 准备数据
-                const data = [];
-                const markPointData = [];
-
-                cities.forEach(city => {
-                    const status = getStatus(province, city);
-                    const hasFire = statusData[`${province}-${city}`]?.hasFire || false;
-                    
-                    let value = 0;
-                    if (status === 'signed') value = 1;
-                    else if (status === 'available') value = 2;
-                    else if (status === 'negotiating') value = 3;
-
-                    data.push({
-                        name: city,
-                        value: value,
-                        status: status
-                    });
-
-                    // 火图标
-                    if (status === 'negotiating' && hasFire) {
-                        markPointData.push({
-                            name: city,
-                            coord: [city],
-                            symbol: 'path://M12 2L14 6H10L12 2Z M10 8H14C15 8 15 10 14 12H10C9 10 9 8 10 8Z M9 14H15C16 14 16 18 12 20C8 18 8 14 9 14Z',
-                            symbolSize: 24,
-                            symbolRotate: 0,
-                            itemStyle: {
-                                color: '#f39c12',
-                                shadowColor: 'rgba(243, 156, 18, 0.8)',
-                                shadowBlur: 15
-                            },
-                            label: {
-                                show: false
-                            }
-                        });
-                    }
-                });
-
-            const option = {
-                backgroundColor: 'transparent',
-                tooltip: {
-                    trigger: 'item',
-                    formatter: function(params) {
-                        const status = params.data?.status;
-                        const statusText = status === 'signed' ? '已签约' : 
-                                           status === 'available' ? '可开发' : 
-                                           status === 'negotiating' ? '在谈中' : '未设置';
-                        return `${params.name}<br/>状态: ${statusText}`;
-                    }
-                },
-                visualMap: {
-                    show: false,
-                    pieces: [
-                        { value: 1, color: '#e74c3c', label: '已签约' },
-                        { value: 2, color: '#27ae60', label: '可开发' },
-                        { value: 3, color: '#f39c12', label: '在谈中' }
-                    ],
-                    outOfRange: {
-                        color: '#34495e'
-                    }
-                },
-                geo: {
-                    map: mapName,
-                    roam: true,
-                    zoom: 1.2,
-                    label: {
-                        show: true,
-                        color: '#fff',
-                        fontSize: 10,
-                        fontWeight: 'bold',
-                        textShadowColor: 'rgba(0,0,0,0.7)',
-                        textShadowBlur: 3
-                    },
-                    itemStyle: {
-                        borderColor: 'rgba(255,255,255,0.5)',
-                        borderWidth: 1,
-                        areaColor: '#34495e'
-                    },
-                    emphasis: {
-                        itemStyle: {
-                            shadowColor: 'rgba(0,0,0,0.5)',
-                            shadowBlur: 10
-                        }
-                    }
-                },
-                series: [
-                    {
-                        name: mapName + '地图',
-                        type: 'map',
-                        geoIndex: 0,
-                        data: data
-                    }
-                ]
-            };
-
-            myChart.setOption(option, true);
-
-            // 延迟添加火图标，等待地图渲染完成
-            setTimeout(() => {
-                if (markPointData.length > 0) {
-                    const graphicData = markPointData.map(item => {
-                        // 获取版块中心点
-                        const coord = myChart.convertToPixel('geo', { name: item.name });
-                        // 偏移到右上角（增大偏移量）
-                        const offsetX = 50; // 向右偏移
-                        const offsetY = -40; // 向上偏移
-                        
-                        return {
-                            type: 'text',
-                            left: coord[0] + offsetX,
-                            top: coord[1] + offsetY,
-                            style: {
-                                text: '🔥',
-                                fontSize: 20,
-                                fill: '#f39c12'
-                            },
-                            silent: true,
-                            z: 100
-                        };
-                    });
-                    myChart.setOption({
-                        graphic: graphicData
-                    });
-                }
-                document.getElementById('loading').classList.add('hidden');
-
-                // 确保移除市级地图的点击事件
-                myChart.off('click');
-            }, 500);
-
-            } catch (error) {
-                console.error('加载省份地图失败:', error);
-                document.getElementById('loading').classList.add('hidden');
-                showToast('地图数据加载失败', 'error');
-                // 回退到省级视图
-                showProvinces();
-            }
-
-            updateStats();
-        }
-
-        // 获取省份adcode
-
-        // 获取省份adcode
-        function getProvinceAdcode(province) {
-            const adcodeMap = {
-                '北京': '110000', '天津': '120000', '河北': '130000', '山西': '140000',
-                '内蒙古': '150000', '辽宁': '210000', '吉林': '220000', '黑龙江': '230000',
-                '上海': '310000', '江苏': '320000', '浙江': '330000', '安徽': '340000',
-                '福建': '350000', '江西': '360000', '山东': '370000', '河南': '410000',
-                '湖北': '420000', '湖南': '430000', '广东': '440000', '广西': '450000',
-                '海南': '460000', '重庆': '500000', '四川': '510000', '贵州': '520000',
-                '云南': '530000', '西藏': '540000', '陕西': '610000', '甘肃': '620000',
-                '青海': '630000', '宁夏': '640000', '新疆': '650000', '台湾': '710000',
-                '香港': '810000', '澳门': '820000'
-            };
-            return adcodeMap[province] || '110000';
-        }
-
-        // 获取区域颜色
-        function getAreaColor(status) {
-            switch(status) {
-                case 'signed': return '#e74c3c';
-                case 'available': return '#27ae60';
-                case 'negotiating': return '#f39c12';
-                default: return '#34495e';
-            }
-        }
-
-        // 获取状态
-        function getStatus(province, city = null) {
-            const key = city ? `${province}-${city}` : province;
-            return statusData[key]?.status || 'default';
-        }
-
-        // 省份点击事件
-        function onProvinceClick(mapProvinceName) {
-            // 将地图中的省份名称转换为数据中的省份名称
-            const province = provinceNameMap[mapProvinceName] || mapProvinceName;
-            console.log('点击省份:', mapProvinceName, '映射为:', province);
-            
-            // 更新选择器
-            document.getElementById('provinceSelect').value = province;
-            onProvinceChange();
-            
-            // 显示城市视图
-            showCities(province, mapProvinceName);
-        }
-
-        // 省份选择变化
-        function onProvinceChange() {
-            const province = document.getElementById('provinceSelect').value;
-            const citySection = document.getElementById('citySection');
-            const citySelect = document.getElementById('citySelect');
-
-            if (province) {
-                citySection.style.display = 'block';
-                citySelect.innerHTML = '<option value="">全部城市（配置整个省份）</option>';
-
-                const cities = provinceCityData[province] || [];
-                cities.forEach(city => {
-                    const option = document.createElement('option');
-                    option.value = city;
-                    option.textContent = city;
-                    citySelect.appendChild(option);
-                });
-
-                // 加载当前配置
-                loadCurrentConfig(province, '');
-            } else {
-                citySection.style.display = 'none';
-            }
-        }
-
-        // 城市选择变化
-        function onCityChange() {
-            const province = document.getElementById('provinceSelect').value;
-            const city = document.getElementById('citySelect').value;
-
-            if (province) {
-                // 加载当前城市或省份的配置
-                loadCurrentConfig(province, city);
-            }
-        }
-
-        // 加载当前配置
-        function loadCurrentConfig(province, city) {
-            const key = city ? `${province}-${city}` : province;
-            const data = statusData[key];
-            if (data) {
-                selectStatus(data.status);
-                // 如果是橘黄色状态，设置火焰图标开关
-                if (data.status === 'negotiating' && data.hasFire !== undefined) {
-                    document.getElementById('fireToggle').checked = data.hasFire;
-                } else {
-                    document.getElementById('fireToggle').checked = false;
-                }
-            } else {
-                selectStatus('');
-                document.getElementById('fireToggle').checked = false;
-            }
-        }
-
-        // 选择状态
-        function selectStatus(status) {
-            selectedStatus = status;
-            document.querySelectorAll('.status-option').forEach(el => {
-                el.classList.remove('selected');
-            });
-            if (status) {
-                document.querySelector(`.status-option.${status}`).classList.add('selected');
-            }
-
-            // 显示/隐藏火图标配置
-            const fireSection = document.getElementById('fireSection');
-            if (status === 'negotiating') {
-                fireSection.style.display = 'block';
-            } else {
-                fireSection.style.display = 'none';
-            }
-
-            // 如果选择橘黄色，检查是否已配置火焰图标
-            if (status === 'negotiating') {
-                const province = document.getElementById('provinceSelect').value;
-                const city = document.getElementById('citySelect').value;
-                const key = city ? `${province}-${city}` : province;
-                const existingData = statusData[key];
-                if (existingData && existingData.hasFire) {
-                    document.getElementById('fireToggle').checked = true;
-                } else {
-                    document.getElementById('fireToggle').checked = false;
-                }
-            }
-        }
-
-        // 火焰开关变化
-        function onFireToggleChange() {
-            const province = document.getElementById('provinceSelect').value;
-            const city = document.getElementById('citySelect').value;
-            const fireToggle = document.getElementById('fireToggle').checked;
-            const mapProvinceName = dataToMapProvinceMap[province] || province;
-
-            if (selectedStatus === 'negotiating' && province) {
-                const key = city ? `${province}-${city}` : province;
-                if (!statusData[key]) {
-                    statusData[key] = {};
-                }
-                statusData[key].status = 'negotiating';
-                statusData[key].hasFire = fireToggle;
-
-                // 实时预览
-                if (currentView === 'city' && currentProvince === province) {
-                    showCities(province, mapProvinceName);
-                } else if (currentView === 'province' && !city) {
-                    showProvinces();
-                }
-
-                // 保存到本地存储
-                localStorage.setItem('contractStatusData', JSON.stringify(statusData));
-            }
-        }
-
-        // 保存配置
-        function saveConfig() {
-            const province = document.getElementById('provinceSelect').value;
-            const city = document.getElementById('citySelect').value;
-            const mapProvinceName = dataToMapProvinceMap[province] || province;
-            
-            if (!province) {
-                showToast('请先选择省份', 'error');
-                return;
-            }
-            
-            if (!selectedStatus) {
-                showToast('请先选择状态', 'error');
-                return;
-            }
-            
-            const key = city ? `${province}-${city}` : province;
-            statusData[key] = {
-                status: selectedStatus,
-                hasFire: selectedStatus === 'negotiating' ? document.getElementById('fireToggle').checked : false
-            };
-            
-            // 保存到本地存储
-            localStorage.setItem('contractStatusData', JSON.stringify(statusData));
-            
-            // 刷新地图
-            if (currentView === 'city' && currentProvince === province) {
-                showCities(province, mapProvinceName);
-            } else if (currentView === 'province' && !city) {
-                showProvinces();
-            }
-            
-            showToast('配置保存成功！', 'success');
-            updateStats();
-        }
-
-        // 重置配置
-        function resetConfig() {
-            document.getElementById('provinceSelect').value = '';
-            document.getElementById('citySection').style.display = 'none';
-            selectStatus('');
-            document.getElementById('fireToggle').checked = false;
-        }
-
-        // 更新统计
-        function updateStats() {
-            let signed = 0, available = 0, negotiating = 0;
-            
-            if (currentView === 'province') {
-                Object.keys(provinceCityData).forEach(province => {
-                    const status = getStatus(province);
-                    if (status === 'signed') signed++;
-                    else if (status === 'available') available++;
-                    else if (status === 'negotiating') negotiating++;
-                });
-            } else {
-                const cities = provinceCityData[currentProvince] || [];
-                cities.forEach(city => {
-                    const status = getStatus(currentProvince, city);
-                    if (status === 'signed') signed++;
-                    else if (status === 'available') available++;
-                    else if (status === 'negotiating') negotiating++;
-                });
-            }
-            
-            document.getElementById('stat-signed').textContent = signed;
-            document.getElementById('stat-available').textContent = available;
-            document.getElementById('stat-negotiating').textContent = negotiating;
-        }
-
-        // 显示提示
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.style.background = type === 'success' ? 'rgba(39, 174, 96, 0.9)' : 'rgba(231, 76, 60, 0.9)';
-            toast.classList.add('show');
-            
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        }
-    </script>
-</body>
-</html>
+                        { value: 3, color: '#f39c12', label: '在谈
